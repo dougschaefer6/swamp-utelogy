@@ -1,0 +1,18 @@
+manifestVersion: 1
+name: "@dougschaefer/utelogy"
+version: "2026.12.14.2"
+description: "Utelogy AV monitoring platform — rooms with CLM status and metrics, assets with driver/feature inventory, alerts with acknowledgement, and Global Device Library search. REST API integration with vault-based credentials."
+license: MIT
+repository: https://github.com/dougschaefer6/swamp-utelogy
+additionalFiles:
+  - README.md
+  - LICENSE.txt
+labels:
+  - utelogy
+  - av
+  - monitoring
+models:
+  - utelogy/alert.ts
+  - utelogy/asset.ts
+  - utelogy/gdl.ts
+  - utelogy/room.ts
