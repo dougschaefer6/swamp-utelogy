@@ -16,3 +16,7 @@ models:
   - utelogy/asset.ts
   - utelogy/gdl.ts
   - utelogy/room.ts
+
+# Resolve models, workflows and skills relative to this manifest (repo-root layout).
+paths:
+  base: manifest
