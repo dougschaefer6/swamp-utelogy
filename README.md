@@ -11,6 +11,11 @@ triggers alongside everything else in your repo.
 
 ## Models
 
+The extension ships four model types, one per area of the Utelogy API: rooms,
+assets and alerts hold monitored fleet state with long version histories, while
+the Global Device Library model holds short-lived reference data. Each type
+needs its own instance, as the setup section below shows.
+
 ### `@dougschaefer/utelogy-room`
 
 Rooms monitored by Utelogy, each carrying CLM (Connection Lifecycle Manager)
@@ -94,8 +99,8 @@ alerts carry nulls in most `TargetInfo` device fields when the alert is about a
 server or a room rather than a device, and alerts from the list endpoints have
 no `AlertKind`; the schema accepts both and requires only `_id`.
 
-The room, asset and alert list and sync methods validate all records before it
-writes any, so a record the schema rejects fails the run with its index, `_id`
+The room, asset and alert list and sync methods validate all records before they
+write any, so a record the schema rejects fails the run with its index, `_id`
 and field named, and nothing from that run is stored.
 
 ### `@dougschaefer/utelogy-gdl`
@@ -142,6 +147,8 @@ answer an empty 404 from the API, and `getDriver` then fails with a message
 saying so rather than storing anything.
 
 ## Installation
+
+All four model types install together from the swamp registry.
 
 ```bash
 swamp extension pull @dougschaefer/utelogy
@@ -202,4 +209,4 @@ webhook ingestion.
 
 ## License
 
-MIT — see [LICENSE](LICENSE.txt)
+MIT. See [LICENSE](LICENSE.txt).
